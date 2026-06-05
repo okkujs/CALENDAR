@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas | Grupo Logistico CLG</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        :root{
+            --clg-red:#c00000;
+            --clg-dark:#333333;
+            --clg-light:#f5f5f5;
+        }
+
+        body{
+            background-color:var(--clg-light);
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        .navbar{
+            background-color:var(--clg-red);
+        }
+
+        .navbar-brand{
+            color:white !important;
+            font-weight:bold;
+            font-size:24px;
+        }
+
+        .card{
+            border:none;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,.10);
+        }
+
+        .card-header{
+            background-color:var(--clg-red);
+            color:white;
+            font-weight:bold;
+            font-size:20px;
+        }
+
+        .table thead{
+            background-color:var(--clg-red);
+            color:white;
+        }
+
+        .badge-makers{
+            background:#c00000;
+        }
+
+        .badge-direccion{
+            background:#444444;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <span class="navbar-brand">
+            Grupo Logistico CLG
+        </span>
+
+        <div>
+            <a href="/" class="btn btn-light">
+                Inicio
+            </a>
+
+            <a href="/reservar" class="btn btn-outline-light">
+                Nueva Reserva
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category,message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+
+        <div class="card-header">
+            Gestión de Reservas
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Horario</th>
+                            <th>Sala</th>
+                            <th>Solicitante</th>
+                            <th>Área</th>
+                            <th>Motivo</th>
+                            <th width="120">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% if reservas %}
+
+                        {% for r in reservas %}
+
+                        <tr>
+
+                            <td>
+                                {{ r.id }}
+                            </td>
+
+                            <td>
+                                {{ r.fecha }}
+                            </td>
+
+                            <td>
+                                {{ r.hora_inicio }}
+                                -
+                                {{ r.hora_fin }}
+                            </td>
+
+                            <td>
+
+                                {% if r.sala == 'Sala Makers' %}
+
+                                <span class="badge badge-makers">
+                                    {{ r.sala }}
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge badge-direccion">
+                                    {{ r.sala }}
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ r.nombre }}
+                            </td>
+
+                            <td>
+                                {{ r.area }}
+                            </td>
+
+                            <td>
+                                {{ r.motivo }}
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="/eliminar/{{ r.id }}"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('¿Desea eliminar esta reserva?');">
+
+                                    Eliminar
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                <div class="alert alert-info m-3">
+
+                                    No existen reservas registradas.
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
